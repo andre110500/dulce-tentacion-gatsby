@@ -271,7 +271,7 @@ export default function Cart() {
                     className={`option ${paymentMethod === "transfer" && "checked"
                       }`}
                   >
-                    <span>Transferencia</span>
+                    <span>Transferencia (+5% de recargo)</span>
                     <input
                       type="radio"
                       name="payment"

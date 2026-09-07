@@ -80,13 +80,20 @@ export function createMessage({
       (discount) => `\n${discount.name}: - $${discount.amount}`
     );
   }
+  const isTransfer = paymentMethod === "transfer";
+  const totalWithSurcharge = isTransfer
+    ? Math.round(totalCartPriceWithDiscount * 1.05)
+    : totalCartPriceWithDiscount;
+
   return (
     `*Orden*:\n${cartItemsList}` +
     formatDiscounts(allIceCreamDiscounts).join("") +
-    `\n*Total: $${totalCartPriceWithDiscount}*\n\n` +
+    `\nTotal: $${totalCartPriceWithDiscount}` +
     (paymentMethod === "cash"
-      ? "*Paga en efectivo*\n"
-      : `*Paga con transferencia*: \nALIAS: ${process.env.GATSBY_ALIAS}\nTITULAR: ${process.env.GATSBY_OWNER}\n`) +
+      ? "\n\n*Paga en efectivo*\n"
+      : `\n*Total a transferir*: $${totalWithSurcharge} (5% +)\n\n*Paga con transferencia*: \n${INDENT}ALIAS: ${
+          process.env.GATSBY_ALIAS
+        }\n${INDENT}TITULAR: ${process.env.GATSBY_OWNER}\n`) +
     (deliveryInfo.isChecked
       ? `*Datos para el delivery*:\n${INDENT}Barrio: ${deliveryInfo.neighborhood}\n${INDENT}Direccion: ${deliveryInfo.address}\n${INDENT}Entrecalles: ${deliveryInfo.crossStreets}` +
         (deliveryInfo.aditionalInfo
