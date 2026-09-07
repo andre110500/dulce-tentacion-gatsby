@@ -1,6 +1,7 @@
 import React from "react";
 
 import { GlobalContext } from "../context/GlobalContext";
+import { getTransferPrice } from "../logic/pricing";
 
 import { useContext } from "react";
 export default function SummarySection({
@@ -12,6 +13,8 @@ export default function SummarySection({
   console.log(JSON.stringify(getAllIceCreamDiscounts()));
   const noDisccount =
     getTotalCartPriceWithDiscount() == getTotalCartPriceWithoutDiscount();
+  const total = getTotalCartPriceWithDiscount();
+  const transferTotal = getTransferPrice(total);
   return (
     <section className="summary">
       <h3>{noDisccount ? "Total del carrito" : "Detalle:"} </h3>
@@ -29,22 +32,15 @@ export default function SummarySection({
               {discount.name} <span>- ${discount.amount}</span>
             </p>
           ))}
-        {/* Step 2: Conditional rendering based on isDeliveryChecked */}
 
-        {noDisccount ? (
-          <h3>$ {getTotalCartPriceWithoutDiscount()}</h3>
-        ) : (
-          <p>
-            Total del carrito:
-            <span>${getTotalCartPriceWithDiscount()}</span>
+        <div className="summary-total">
+          <p className={`summary-total__line ${noDisccount ? "summary-total__line--big" : ""}`}>
+            Efectivo: <span>$ {total}</span>
           </p>
-        )}
-
-        {/* {isDeliveryChecked && (
-          <p>
-            Delivery: <span>preguntar</span>
-          </p> // You can customize this message as needed
-        )} */}
+          <p className="summary-total__line summary-total__line--transfer">
+            Transferencia: <span>$ {transferTotal}</span>
+          </p>
+        </div>
       </div>
     </section>
   );

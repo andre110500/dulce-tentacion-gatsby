@@ -647,6 +647,32 @@ flex-wrap: wrap;
       color: var(--cart-pink);
       font-weight: 900;
     }
+
+    .summary-total {
+      display: grid;
+      gap: 0.3rem;
+      margin-top: 0.3rem;
+    }
+
+    .summary-total__line {
+      color: var(--cart-muted);
+      font-size: 0.95rem;
+    }
+
+    .summary-total__line--big {
+      color: var(--cart-ink);
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .summary-total__line--transfer {
+      font-size: 0.9rem;
+      font-weight: 800;
+
+      span {
+        color: var(--cart-muted);
+      }
+    }
   }
 
   .payment.options {
