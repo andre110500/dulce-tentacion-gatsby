@@ -1,6 +1,7 @@
 import "../assets/scss/catalogo.scss";
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { GlobalContext } from "../context/GlobalContext";
+import { getTransferPrice } from "../logic/pricing";
 import { graphql, navigate } from "gatsby";
 import { translateType, translateSubType, typeOrder, subTypeOrder } from "../data/translations";
 import { GatsbyImage, getImage, StaticImage } from "gatsby-plugin-image";
@@ -468,7 +469,16 @@ function Card({ product }) {
 
       <div className="description">
         <h3 className="name">{cleanProductName(product.name)}</h3>
-        <p className="subtotal">$ {formatPrice(product.price)}</p>
+        <div className="subtotal">
+          <p className="subtotal__price">
+            $ {formatPrice(product.price)}
+            <span className="subtotal__label"> Efectivo</span>
+          </p>
+          <p className="subtotal__price subtotal__price--transfer">
+            $ {formatPrice(getTransferPrice(product.price))}
+            <span className="subtotal__label"> Transferencia</span>
+          </p>
+        </div>
         {product.description && (
           <p className="description-string">{product.description}</p>
         )}
@@ -589,7 +599,16 @@ function ProductDetailModal({ product, image, dispatch, onClose }) {
         <div className="product-modal__content">
           <p className="product-modal__eyebrow">Detalle del producto</p>
           <h3 id={`product-modal-${product._id}`}>{productName}</h3>
-          <p className="product-modal__price">$ {formatPrice(product.price)}</p>
+          <div className="product-modal__price">
+            <p className="product-modal__price-line">
+              $ {formatPrice(product.price)}
+              <span className="product-modal__label"> Efectivo</span>
+            </p>
+            <p className="product-modal__price-line product-modal__price-line--transfer">
+              $ {formatPrice(getTransferPrice(product.price))}
+              <span className="product-modal__label"> Transferencia (+5%)</span>
+            </p>
+          </div>
           {product.description && (
             <p className="product-modal__description">{product.description}</p>
           )}

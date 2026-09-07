@@ -13,8 +13,28 @@
   color: var(--ds-accent);
   white-space: nowrap;
   display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+}
+
+&__price-current {
+  display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+}
+
+&__price-transfer {
+  font-size: 0.8em;
+  font-weight: 800;
+  color: var(--ds-muted);
+}
+
+&__price-tag {
+  font-size: 0.72em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 &__price-base {

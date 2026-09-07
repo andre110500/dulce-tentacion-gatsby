@@ -510,12 +510,30 @@
   }
 
   .subtotal {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    gap: 0.1rem;
+    overflow: visible;
+  }
+
+  .subtotal__price {
     margin: 0;
     color: var(--catalog-pink);
     font-size: 1.1rem;
     font-weight: 900;
     line-height: 1.28;
-    overflow: visible;
+  }
+
+  .subtotal__price--transfer {
+    color: var(--catalog-muted);
+  }
+
+  .subtotal__label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
 
   .description-string {
@@ -659,11 +677,30 @@
   }
 
   .product-modal__price {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
     margin: 0.65rem 0 0;
+  }
+
+  .product-modal__price-line {
+    margin: 0;
     color: var(--catalog-pink);
     font-size: 1.35rem;
     font-weight: 900;
     line-height: 1.2;
+  }
+
+  .product-modal__price-line--transfer {
+    color: var(--catalog-muted);
+    font-size: 1.05rem;
+  }
+
+  .product-modal__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
 
   .product-modal__description {
@@ -906,6 +943,10 @@ body.modal-open {
     }
 
     .subtotal {
+      gap: 0.05rem;
+    }
+
+    .subtotal__price {
       font-size: 0.76rem;
       line-height: 1.2;
       min-height: 0.95rem;

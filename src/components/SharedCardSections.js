@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { getTransferPrice } from "../logic/pricing";
 
 export function SharedCardDescription({ product, units = 1 }) {
   const [animate, setAnimate] = useState(false);
@@ -38,9 +39,16 @@ export function SharedCardDescription({ product, units = 1 }) {
   return (
     <div className="description">
       <p className="name">{product.name}</p>
-      <p className={`subtotal ${animate ? "animate" : ""}`}>
-        $ {product.price * units}
-      </p>
+      <div className={`subtotal ${animate ? "animate" : ""}`}>
+        <p className="subtotal__price">
+          $ {product.price * units}
+          <span className="subtotal__label"> Efectivo</span>
+        </p>
+        <p className="subtotal__price subtotal__price--transfer">
+          $ {getTransferPrice(product.price * units)}
+          <span className="subtotal__label"> Transferencia</span>
+        </p>
+      </div>
       <p className="description-string">
         {formatDescription(capitalizeFirstLetter(product.description))}
       </p>

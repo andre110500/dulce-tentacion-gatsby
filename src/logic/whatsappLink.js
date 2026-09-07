@@ -1,6 +1,7 @@
 // to make a line break use "\n"
 //tabs are visible on whatsapp
 import brand from "../config/brand";
+import { getTransferPrice } from "./pricing";
 
 export function createMessage({
   cartItems,
@@ -82,7 +83,7 @@ export function createMessage({
   }
   const isTransfer = paymentMethod === "transfer";
   const totalWithSurcharge = isTransfer
-    ? Math.round(totalCartPriceWithDiscount * 1.05)
+    ? getTransferPrice(totalCartPriceWithDiscount)
     : totalCartPriceWithDiscount;
 
   return (

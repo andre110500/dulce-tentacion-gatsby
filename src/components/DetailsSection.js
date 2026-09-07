@@ -1,6 +1,7 @@
 import React from "react";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import { motion, AnimatePresence } from "framer-motion";
+import { getTransferPrice } from "../logic/pricing";
 
 import { FaTimes } from "react-icons/fa";
 
@@ -76,21 +77,28 @@ const DetailsSection = ({
   const hasAddOns =
     sauces.chosenSauces?.length > 0 ||
     Object.values(toggleAddons).some((a) => a.included);
+  const unitPrice = priceWithAddOns ?? product.price;
 
   return (
     <div className="details-section">
       <p className="details-section__title">
         {product.name}
         <span className="details-section__price">
-          {hasAddOns ? (
-            <>
-              <span className="details-section__price-base">${product.price}</span>
-              <span className="details-section__price-sep">&rarr;</span>
-              ${priceWithAddOns}
-            </>
-          ) : (
-            `$${product.price}`
-          )}
+          <span className="details-section__price-current">
+            {hasAddOns ? (
+              <>
+                <span className="details-section__price-base">${product.price}</span>
+                <span className="details-section__price-sep">&rarr;</span>
+                ${priceWithAddOns}
+              </>
+            ) : (
+              `$${product.price}`
+            )}
+          </span>
+          <span className="details-section__price-transfer">
+            ${getTransferPrice(unitPrice)}
+            <span className="details-section__price-tag"> Transferencia</span>
+          </span>
         </span>
       </p>
 

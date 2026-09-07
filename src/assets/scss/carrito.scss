@@ -201,10 +201,10 @@
 
   .cart-product-card .description {
     min-width: 0;
-    align-items: flex-start;
+    align-items: middle;
     gap: 1rem;
-    padding: 1rem 3.2rem 0.7rem 1rem;
-    text-align: left;
+     
+     
   }
 
   .cart-product-card .name {
@@ -218,13 +218,30 @@
   }
 
   .cart-product-card .subtotal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin: 0;
+  }
+
+  .cart-product-card .subtotal__price {
     color: var(--cart-pink);
     font-size: 1.15rem;
     font-weight: 900;
     line-height: 1.2;
-    padding: 0.18rem 0.55rem;
-    border-radius: 99rem;
-    background: var(--cart-pink-soft);
+  }
+
+  .cart-product-card .subtotal__price--transfer {
+    color: var(--cart-muted);
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .cart-product-card .subtotal__label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
 
   .cart-product-card .description-string {
@@ -246,7 +263,7 @@
     overflow: hidden;
     background: #ffffff;
     box-shadow: none;
-    justify-self: start;
+    justify-self: center;
 
     button {
       width: 2.35rem;
@@ -771,16 +788,22 @@ flex-wrap: wrap;
       }
     }
 
-    .cart-product-card .description {
-      padding: 0.8rem 3rem 0.45rem 0.75rem;
-    }
+ 
 
     .cart-product-card .name {
       font-size: 0.86rem;
     }
 
     .cart-product-card .subtotal {
+      gap: 0.05rem;
+    }
+
+    .cart-product-card .subtotal__price {
       font-size: 1rem;
+    }
+
+    .cart-product-card .subtotal__price--transfer {
+      font-size: 0.85rem;
     }
 
     .cart-product-card .description-string {
