@@ -57,5 +57,8 @@
   "devDependencies": {
     "gatsby-plugin-perf-budgets": "^0.0.18",
     "gatsby-plugin-webpack-bundle-analyser-v2": "^1.1.32"
+  },
+  "allowScripts": {
+    "sharp@0.32.6": true
   }
 }

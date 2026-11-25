@@ -2,6 +2,7 @@
 //tabs are visible on whatsapp
 import brand from "../config/brand";
 import { getTransferPrice } from "./pricing";
+import { formatSurchargePercent } from "./transferSurcharge";
 
 export function createMessage({
   cartItems,
@@ -11,6 +12,7 @@ export function createMessage({
   allIceCreamDiscounts,
   totalDiscountAmmount,
   paymentMethod,
+  transferSurcharge,
 }) {
   const CART_ITEM_BULLET = "•";
   const INDENT = "    "; // Four spaces for indentation
@@ -83,7 +85,7 @@ export function createMessage({
   }
   const isTransfer = paymentMethod === "transfer";
   const totalWithSurcharge = isTransfer
-    ? getTransferPrice(totalCartPriceWithDiscount)
+    ? getTransferPrice(totalCartPriceWithDiscount, transferSurcharge)
     : totalCartPriceWithDiscount;
 
   return (
@@ -92,7 +94,7 @@ export function createMessage({
     `\nTotal: $${totalCartPriceWithDiscount}` +
     (paymentMethod === "cash"
       ? "\n\n*Paga en efectivo*\n"
-      : `\n*Total a transferir*: $${totalWithSurcharge} (5% +)\n\n*Paga con transferencia*: \n${INDENT}ALIAS: ${
+      : `\n*Total a transferir*: $${totalWithSurcharge} (${formatSurchargePercent(transferSurcharge)})\n\n*Paga con transferencia*: \n${INDENT}ALIAS: ${
           process.env.GATSBY_ALIAS
         }\n${INDENT}TITULAR: ${process.env.GATSBY_OWNER}\n`) +
     (deliveryInfo.isChecked

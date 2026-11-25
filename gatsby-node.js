@@ -63,6 +63,28 @@ exports.sourceNodes = async ({ actions }) => {
   };
 
   try {
+    // Recargo por transferencia: valor leído del env del repo (GATSBY_TRANSFER_SURCHARGE).
+    const transferSurcharge = Number(process.env.GATSBY_TRANSFER_SURCHARGE);
+
+    const transferSurchargeNode = {
+      id: `transfer-surcharge`,
+      parent: `__SOURCE__`,
+      internal: {
+        type: `TransferSurcharge`,
+      },
+      children: [],
+      transferSurcharge,
+    };
+
+    const transferSurchargeDigest = crypto
+      .createHash(`md5`)
+      .update(JSON.stringify(transferSurchargeNode))
+      .digest(`hex`);
+
+    transferSurchargeNode.internal.contentDigest = transferSurchargeDigest;
+
+    createNode(transferSurchargeNode);
+
     // Fetch all products
     const products = await fetchProducts();
 

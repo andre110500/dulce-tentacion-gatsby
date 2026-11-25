@@ -2,6 +2,7 @@ import React from "react";
 
 import { GlobalContext } from "../context/GlobalContext";
 import { getTransferPrice } from "../logic/pricing";
+import { useTransferSurcharge } from "../logic/useTransferSurcharge";
 
 import { useContext } from "react";
 export default function SummarySection({
@@ -10,11 +11,12 @@ export default function SummarySection({
   getAllIceCreamDiscounts,
 }) {
   const { getTotalCartPriceWithoutDiscount } = useContext(GlobalContext);
+  const transferSurcharge = useTransferSurcharge();
   console.log(JSON.stringify(getAllIceCreamDiscounts()));
   const noDisccount =
     getTotalCartPriceWithDiscount() == getTotalCartPriceWithoutDiscount();
   const total = getTotalCartPriceWithDiscount();
-  const transferTotal = getTransferPrice(total);
+  const transferTotal = getTransferPrice(total, transferSurcharge);
   return (
     <section className="summary">
       <h3>{noDisccount ? "Total del carrito" : "Detalle:"} </h3>

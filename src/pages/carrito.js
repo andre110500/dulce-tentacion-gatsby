@@ -7,6 +7,8 @@ import { Link, graphql, useStaticQuery } from "gatsby";
 
 import Swal from "sweetalert2";
 import { createWhatsAppLink, createMessage } from "../logic/whatsappLink";
+import { useTransferSurcharge } from "../logic/useTransferSurcharge";
+import { formatSurchargePercent } from "../logic/transferSurcharge";
 
 import CartItem from "../components/CartItem";
 import SummarySection from "../components/SummarySection";
@@ -22,6 +24,7 @@ import MobileShopNav from "../components/MobileShopNav";
 export default function Cart() {
   const { dispatch, cartItems, getTotalCartPriceWithoutDiscount } =
     useContext(GlobalContext);
+  const transferSurcharge = useTransferSurcharge();
   const [deliveryInfo, setDeliveryInfo] = useState({});
   const [paymentMethod, setPaymentMethod] = useState(null);
   const [textCopied, setTextCopied] = useState(false);
@@ -130,6 +133,7 @@ export default function Cart() {
         totalCartPriceWithDiscount: getTotalCartPriceWithDiscount(),
         totalDiscountAmmount: getTotalDiscountAmmount(),
         allIceCreamDiscounts: getAllIceCreamDiscounts(),
+        transferSurcharge,
       };
 
       const whatsappLink = createWhatsAppLink(messageData);
@@ -271,7 +275,7 @@ export default function Cart() {
                     className={`option ${paymentMethod === "transfer" && "checked"
                       }`}
                   >
-                    <span>Transferencia (+5% de recargo)</span>
+                    <span>Transferencia {formatSurchargePercent(transferSurcharge)} de recargo</span>
                     <input
                       type="radio"
                       name="payment"

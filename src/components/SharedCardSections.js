@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { getTransferPrice } from "../logic/pricing";
+import { useTransferSurcharge } from "../logic/useTransferSurcharge";
 
 export function SharedCardDescription({ product, units = 1 }) {
+  const transferSurcharge = useTransferSurcharge();
   const [animate, setAnimate] = useState(false);
 
   // Trigger animation when units change
@@ -45,7 +47,7 @@ export function SharedCardDescription({ product, units = 1 }) {
           <span className="subtotal__label"> Efectivo</span>
         </p>
         <p className="subtotal__price subtotal__price--transfer">
-          $ {getTransferPrice(product.price * units)}
+          $ {getTransferPrice(product.price * units, transferSurcharge)}
           <span className="subtotal__label"> Transferencia</span>
         </p>
       </div>

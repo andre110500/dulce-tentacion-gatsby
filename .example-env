@@ -1,3 +1,4 @@
 GATSBY_ALIAS=latentacion.helados
 GATSBY_API_URL=http://localhost:3000
 GATSBY_OWNER=Carito Llerena
+GATSBY_TRANSFER_SURCHARGE=0.03

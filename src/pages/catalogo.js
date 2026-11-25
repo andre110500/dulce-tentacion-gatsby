@@ -2,6 +2,8 @@ import "../assets/scss/catalogo.scss";
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { GlobalContext } from "../context/GlobalContext";
 import { getTransferPrice } from "../logic/pricing";
+import { useTransferSurcharge } from "../logic/useTransferSurcharge";
+import { formatSurchargePercent } from "../logic/transferSurcharge";
 import { graphql, navigate } from "gatsby";
 import { translateType, translateSubType, typeOrder, subTypeOrder } from "../data/translations";
 import { GatsbyImage, getImage, StaticImage } from "gatsby-plugin-image";
@@ -434,6 +436,7 @@ function CatalogSection({ section, isCompact, setActiveCategory }) {
 
 function Card({ product }) {
   const { dispatch, cartItems } = useContext(GlobalContext);
+  const transferSurcharge = useTransferSurcharge();
   const image = getImage(product.localImage);
   const buttonRef = useRef(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
@@ -475,7 +478,7 @@ function Card({ product }) {
             <span className="subtotal__label"> Efectivo</span>
           </p>
           <p className="subtotal__price subtotal__price--transfer">
-            $ {formatPrice(getTransferPrice(product.price))}
+            $ {formatPrice(getTransferPrice(product.price, transferSurcharge))}
             <span className="subtotal__label"> Transferencia</span>
           </p>
         </div>
@@ -526,6 +529,7 @@ function ProductDetailModal({ product, image, dispatch, onClose }) {
   const [quantity, setQuantity] = useState(1);
   const modalRef = useRef(null);
   const [bottomPadding, setBottomPadding] = useState(null);
+  const transferSurcharge = useTransferSurcharge();
   const productName = cleanProductName(product.name);
   const hasOptions = Boolean(product.apiRoute);
 
@@ -605,8 +609,8 @@ function ProductDetailModal({ product, image, dispatch, onClose }) {
               <span className="product-modal__label"> Efectivo</span>
             </p>
             <p className="product-modal__price-line product-modal__price-line--transfer">
-              $ {formatPrice(getTransferPrice(product.price))}
-              <span className="product-modal__label"> Transferencia (+5%)</span>
+              $ {formatPrice(getTransferPrice(product.price, transferSurcharge))}
+              <span className="product-modal__label"> Transferencia {formatSurchargePercent(transferSurcharge)}</span>
             </p>
           </div>
           {product.description && (

@@ -2,6 +2,7 @@ import React from "react";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import { motion, AnimatePresence } from "framer-motion";
 import { getTransferPrice } from "../logic/pricing";
+import { useTransferSurcharge } from "../logic/useTransferSurcharge";
 
 import { FaTimes } from "react-icons/fa";
 
@@ -74,6 +75,7 @@ const DetailsSection = ({
   onRemoveAddon,
   onRemoveSauce,
 }) => {
+  const transferSurcharge = useTransferSurcharge();
   const hasAddOns =
     sauces.chosenSauces?.length > 0 ||
     Object.values(toggleAddons).some((a) => a.included);
@@ -96,7 +98,7 @@ const DetailsSection = ({
             )}
           </span>
           <span className="details-section__price-transfer">
-            ${getTransferPrice(unitPrice)}
+            ${getTransferPrice(unitPrice, transferSurcharge)}
             <span className="details-section__price-tag"> Transferencia</span>
           </span>
         </span>
