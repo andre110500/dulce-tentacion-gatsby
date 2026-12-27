@@ -1,7 +1,7 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect } from "react";
 import { Link } from "gatsby";
-import { toZonedTime } from "date-fns-tz";
 import { GlobalContext } from "../context/GlobalContext";
+import { useStoreStatus } from "../context/StoreStatusContext";
 import brand from "../config/brand";
 import {
   FaClipboardList,
@@ -10,35 +10,20 @@ import {
   FaStore,
 } from "react-icons/fa";
 
-function getStoreStatus() {
-  const argentinaTime = toZonedTime(new Date(), brand.hours.timezone);
-  const day = argentinaTime.getDay();
-  const minutes = argentinaTime.getHours() * 60 + argentinaTime.getMinutes();
-  const isWeekend = day === 0 || day === 6;
-  const openingMinutes = isWeekend
-    ? brand.hours.weekendOpeningMinutes
-    : brand.hours.weekdayOpeningMinutes;
-  const closingMinutes = brand.hours.closingMinutes;
-
-  return minutes >= openingMinutes && minutes < closingMinutes;
-}
-
 export default function MobileShopNav({ currentPage }) {
   const { cartItems } = useContext(GlobalContext);
-  const [isOpen, setIsOpen] = useState(false);
+  const { status } = useStoreStatus();
   const cartCount = cartItems.reduce((total, item) => total + item.count, 0);
   const isCart = currentPage === "cart";
   const primaryTarget = isCart ? "/catalogo" : "/carrito";
   const PrimaryIcon = isCart ? FaClipboardList : FaShoppingCart;
-
-  useEffect(() => {
-    const updateStatus = () => setIsOpen(getStoreStatus());
-
-    updateStatus();
-    const intervalId = setInterval(updateStatus, 60000);
-
-    return () => clearInterval(intervalId);
-  }, []);
+  const isOpen = status.isOpen === true;
+  const statusLabel =
+    status.isOpen === true
+      ? "Abierto ahora"
+      : status.isOpen === false
+      ? "Cerrado ahora"
+      : "Ver atencion";
 
   useEffect(() => {
     document.body.classList.add("mobile-shop-nav-active");
@@ -125,7 +110,7 @@ export default function MobileShopNav({ currentPage }) {
         <FaStore aria-hidden="true" />
         <span>
           <strong>Horarios</strong>
-          <span>{isOpen ? "Abierto ahora" : "Ver atencion"}</span>
+          <span>{statusLabel}</span>
         </span>
       </button>
     </nav>

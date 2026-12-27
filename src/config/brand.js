@@ -26,11 +26,8 @@ const brand = {
   },
   hours: {
     timezone: "America/Argentina/Buenos_Aires",
-    weekday: "Lunes a viernes de 20:30 a 24",
-    weekend: "Sábados y domingos de 13 a 24",
-    weekdayOpeningMinutes: 20 * 60 + 30,
-    weekendOpeningMinutes: 13 * 60,
-    closingMinutes: 24 * 60,
+    weekday: "Lunes a jueves de 20:00 a 00:30 · Viernes de 20:00 a 01:00",
+    weekend: "Sábados de 13:00 a 01:00 · Domingos de 13:00 a 00:30",
   },
 };
 

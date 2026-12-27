@@ -1,6 +1,7 @@
 import "../assets/scss/carrito.scss";
 import React, { useEffect, useState, useRef } from "react";
-import { GlobalContext } from "../context/GlobalContext";
+import { GlobalContext, triggerAlert } from "../context/GlobalContext";
+import { useStoreStatus } from "../context/StoreStatusContext";
 
 import { useContext } from "react";
 import { Link, graphql, useStaticQuery } from "gatsby";
@@ -18,12 +19,44 @@ import { BannerSection } from "../components/BannerSection";
 import { FaArrowRight, FaCopy } from "react-icons/fa";
 import { TbCopyCheckFilled } from "react-icons/tb";
 
-import { triggerAlert } from "../context/GlobalContext";
 import { StaticImage } from "gatsby-plugin-image";
 import MobileShopNav from "../components/MobileShopNav";
+
+function formatNextOpen(nextOpenAt, timezone) {
+  if (!nextOpenAt) return null;
+  try {
+    const target = new Date(nextOpenAt);
+    const now = new Date();
+    const dayFormat = new Intl.DateTimeFormat("es-AR", {
+      timeZone: timezone,
+      day: "2-digit",
+      month: "2-digit",
+    });
+    const timeFormat = new Intl.DateTimeFormat("es-AR", {
+      timeZone: timezone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+    const time = timeFormat.format(target);
+    return dayFormat.format(target) === dayFormat.format(now)
+      ? `hoy a las ${time}`
+      : `el ${dayFormat.format(target)} a las ${time}`;
+  } catch (error) {
+    return null;
+  }
+}
+
 export default function Cart() {
   const { dispatch, cartItems, getTotalCartPriceWithoutDiscount } =
     useContext(GlobalContext);
+  const { status } = useStoreStatus();
+  const isStoreClosed = status.isOpen === false;
+  const nextOpenText = formatNextOpen(status.nextOpenAt, status.timezone);
+  const closedMessage =
+    status.mode === "closed" || !nextOpenText
+      ? "Estamos cerrados por el momento. Volvemos a abrir en nuestro próximo horario de atención."
+      : `Estamos cerrados. Abrimos ${nextOpenText}.`;
   const transferSurcharge = useTransferSurcharge();
   const [deliveryInfo, setDeliveryInfo] = useState({});
   const [paymentMethod, setPaymentMethod] = useState(null);
@@ -123,6 +156,15 @@ export default function Cart() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (isStoreClosed) {
+      Swal.fire({
+        title: "Estamos cerrados",
+        text: closedMessage,
+        icon: "info",
+        confirmButtonText: "Entendido",
+      });
+      return;
+    }
     if (e.target.checkValidity()) {
       console.log(paymentMethod);
       const messageData = {
@@ -223,6 +265,14 @@ export default function Cart() {
           <StaticImage src="../images/cart-banner.jpg" />
         </BannerSection>
 
+        {isStoreClosed && (
+          <div className="store-closed-notice" role="alert">
+            <strong>Estamos cerrados 😴</strong>
+            <p>{closedMessage}</p>
+            <p>Podés armar tu pedido y enviarlo cuando volvamos a abrir.</p>
+          </div>
+        )}
+
         {cartItems.length > 0 ? (
           <>
             <div className="container">
@@ -311,8 +361,12 @@ export default function Cart() {
                   )}
                 </section>
 
-                <button type="submit" form="checkout-form">
-                  Finalizar
+                <button
+                  type="submit"
+                  form="checkout-form"
+                  disabled={isStoreClosed}
+                >
+                  {isStoreClosed ? "Cerrado por ahora" : "Finalizar"}
                 </button>
               </form>
             </div>

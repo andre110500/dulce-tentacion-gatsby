@@ -180,4 +180,23 @@ a {
     font-family: "Sofia", cursive;
     letter-spacing: 2px;
   }
+
+  &.is-closed p {
+    color: #ff6b6b;
+    text-shadow: 0 0 3px #ff6b6b, 0 0 5px #ff6b6b, 0 0 10px #ff6b6b,
+      0 0 21px #ff6b6b;
+  }
+}
+
+@media (max-width: 720px) {
+  .open-close-sign {
+    bottom: calc(
+      var(--mobile-shop-nav-height, 3.9rem) + 0.65rem +
+        env(safe-area-inset-bottom, 0px)
+    );
+    right: 0.75rem;
+    width: 5.75rem;
+    height: 2.55rem;
+    z-index: 2001;
+  }
 }
